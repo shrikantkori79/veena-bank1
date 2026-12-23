@@ -1,0 +1,228 @@
+function detailtitle()
+{
+	
+	var table=document.getElementById("table");
+	var rowcount1=table.rows.length;
+	var row=table.insertRow(rowcount1);
+	var tit1=row.insertCell(0);
+	tit1.innerHTML="SL.No";
+	var tit2=row.insertCell(1);
+	tit2.innerHTML="Cash Date";
+	var tit3=row.insertCell(2);
+	tit3.innerHTML="Interest Date";
+	var tit4=row.insertCell(3);
+	tit4.innerHTML="Type of Term";
+	var tit5=row.insertCell(4);
+	tit5.innerHTML="Acc No";
+	var tit6=row.insertCell(5);
+	tit6.innerHTML="Cer No";
+	var tit7=row.insertCell(6);
+	tit7.innerHTML="Customer ID";
+	var tit8=row.insertCell(7);
+	tit8.innerHTML="Offer";
+	var tit9=row.insertCell(8);
+	tit9.innerHTML="Off Int%";
+	var tit10=row.insertCell(9);
+	tit10.innerHTML="Dep Amo";
+	var tit11=row.insertCell(10);
+	tit11.innerHTML="Int%";
+	var tit12=row.insertCell(11);
+	tit12.innerHTML="Mat Amo";
+	var tit13=row.insertCell(12);
+	tit13.innerHTML="Mat Date";
+	var tit14=row.insertCell(13);
+	tit14.innerHTML="Withdraw Amo";
+	var tit15=row.insertCell(14);
+	tit15.innerHTML="Withdraw Date";
+	var tit16=row.insertCell(15);
+	tit16.innerHTML="Check No";
+	var tit17=row.insertCell(16);
+	tit17.innerHTML="Narration";
+	var tit18=row.insertCell(17);
+	tit18.innerHTML="Branch Code";
+	
+}
+function accdet()
+{
+	var bracod=document.form.bracod.value;
+	var depnam=document.form.deptyp.value;
+	var accnum=document.form.accnum.value;
+	var cernum=document.form.cernum.value;
+	if(xmlhttp && bracod && cernum && depnam && accnum)
+	{ 
+				 xmlhttp.open("GET","termaccdet.php?bracod="+bracod+
+				 "&depnam="+depnam+"&accnum="+accnum+"&cernum="+
+				 cernum,true);
+				 xmlhttp.onreadystatechange=function()
+				{
+					if (xmlhttp.readyState ==4 && xmlhttp.status == 200) 
+					{
+						if(xmlhttp.responseText)
+						{
+							var data=xmlhttp.responseText.split("||");
+							var accdet=JSON.parse(data[0]); 
+								//alert(accdet);
+							
+//Clearing the Table Values
+var table1=document.getElementById("table");
+var rowcount1=table1.rows.length;
+var j=0;
+for (var i=0;i<=rowcount1-1;i++)
+{
+	table1.deleteRow(j);
+}
+	detailtitle(); //Including Table Title
+	var table=document.getElementById("table");
+	var rowcount=table.rows.length;
+	var cnt1=1;
+	
+	var row=table.insertRow(rowcount+(cnt1-1));
+	var cell1=row.insertCell(0);
+	cell1.innerHTML=cnt1;
+	var cell2=row.insertCell(1);
+	cell2.innerHTML=accdet[0]; //cas date
+	var cell3=row.insertCell(2);
+	cell3.innerHTML=accdet[1]; // int Date
+	var cell4=row.insertCell(3);
+	cell4.innerHTML=accdet[17]; //term type
+	var cell5=row.insertCell(4);
+	cell5.innerHTML=accdet[2]; //Account num
+	var cell6=row.insertCell(5);
+	cell6.innerHTML=accdet[3];  //cernum
+	var cell7=row.insertCell(6);
+	cell7.innerHTML=accdet[4]; //cus id
+	var cell10=row.insertCell(7);
+	cell10.innerHTML=accdet[10];  //offer
+	var cell11=row.insertCell(8);
+	cell11.innerHTML=accdet[11]; //off int%
+	var cell12=row.insertCell(9);
+	cell12.innerHTML=accdet[12]; //dep amo
+	var cell13=row.insertCell(10);
+	cell13.innerHTML=accdet[14];  //int%
+	var cell14=row.insertCell(11);
+	cell14.innerHTML=accdet[15]; //mat amo
+	var cell15=row.insertCell(12);
+	cell15.innerHTML=accdet[13];  //mat dat
+	var cell16=row.insertCell(13);
+	cell16.innerHTML=accdet[19]; //wit amo
+	var cell17=row.insertCell(14);
+	cell17.innerHTML=accdet[18]; //wit date
+	var cell18=row.insertCell(15);
+	cell18.innerHTML=accdet[29];  //check no
+	var cell19=row.insertCell(16);
+	cell19.innerHTML=accdet[27]; //narration
+	var cell20=row.insertCell(17);
+	cell20.innerHTML=accdet[28]; //branch code
+	
+var mywin=window.open("");
+var table=document.getElementById("table");
+table.style.visibility="visible";
+mywin.document.write(text); //Header File
+mywin.document.write('<hr>');
+mywin.document.write('<center><h1>Perticular Account Details</h1></center><br>');
+mywin.document.write('<hr>');
+mywin.document.write('<center>'+table.outerHTML+'</center>');
+
+var table=document.getElementById("table");
+table.style.visibility="hidden";
+
+mywin.print();
+mywin.close();							
+						}
+					}	
+				}
+		xmlhttp.send(null);
+	}
+}
+function allaccdet()
+{
+	var bracod=document.form.bracod.value;
+	var depnam=document.form.deptyp.value;
+	if(xmlhttp && bracod && depnam )
+	{ 
+				 xmlhttp.open("GET","termaccdet.php?bracod="+bracod+
+				 "&depnam="+depnam+"&accnum="+accnum+"&cernum="+
+				 cernum,true);
+				 xmlhttp.onreadystatechange=function()
+				{
+					if (xmlhttp.readyState ==4 && xmlhttp.status == 200) 
+					{
+						if(xmlhttp.responseText)
+						{
+							var data=xmlhttp.responseText.split("||");
+							var accdet=JSON.parse(data[0]);                                                   
+								//alert(accdet);
+//Clearing the Table Values
+var table1=document.getElementById("table");
+var rowcount1=table1.rows.length;
+var j=0;
+for (var i=0;i<=rowcount1-1;i++)
+{
+	table1.deleteRow(j);
+}
+	detailtitle(); //Including Table Title
+	var table=document.getElementById("table");
+	var rowcount=table.rows.length;
+	var cnt1=1;
+for(var i=0;i<accdet.length;i++)
+{
+	var row=table.insertRow(rowcount+(cnt1-1));
+	var cell1=row.insertCell(0);
+	cell1.innerHTML=cnt1;
+	var cell2=row.insertCell(1);
+	cell2.innerHTML=accdet[i][0]; //cas date
+	var cell3=row.insertCell(2);
+	cell3.innerHTML=accdet[i][1]; // int Date
+	var cell4=row.insertCell(3);
+	cell4.innerHTML=accdet[i][17]; //term type
+	var cell5=row.insertCell(4);
+	cell5.innerHTML=accdet[i][2]; //Account num
+	var cell6=row.insertCell(5);
+	cell6.innerHTML=accdet[i][3];  //cernum
+	var cell7=row.insertCell(6);
+	cell7.innerHTML=accdet[i][4]; //cus id
+	var cell10=row.insertCell(7);
+	cell10.innerHTML=accdet[i][10];  //offer
+	var cell11=row.insertCell(8);
+	cell11.innerHTML=accdet[i][11]; //off int%
+	var cell12=row.insertCell(9);
+	cell12.innerHTML=accdet[i][12]; //dep amo
+	var cell13=row.insertCell(10);
+	cell13.innerHTML=accdet[i][14];  //int%
+	var cell14=row.insertCell(11);
+	cell14.innerHTML=accdet[i][15]; //mat amo
+	var cell15=row.insertCell(12);
+	cell15.innerHTML=accdet[i][13];  //mat dat
+	var cell16=row.insertCell(13);
+	cell16.innerHTML=accdet[i][19]; //wit amo
+	var cell17=row.insertCell(14);
+	cell17.innerHTML=accdet[i][18]; //wit date
+	var cell18=row.insertCell(15);
+	cell18.innerHTML=accdet[i][29];  //check no
+	var cell19=row.insertCell(16);
+	cell19.innerHTML=accdet[i][27]; //narration
+	var cell20=row.insertCell(17);
+	cell20.innerHTML=accdet[i][28]; //branch code
+	cnt1++;
+}
+	
+var mywin=window.open("");
+var table=document.getElementById("table");
+table.style.visibility="visible";
+mywin.document.write(text); //Header File
+mywin.document.write('<hr>');
+mywin.document.write('<center><h1>All Account Details</h1></center><br>');
+mywin.document.write('<hr>');
+mywin.document.write('<center>'+table.outerHTML+'</center>');
+
+var table=document.getElementById("table");
+table.style.visibility="hidden";
+
+mywin.print();
+mywin.close();												
+						}
+					}	
+				}
+		xmlhttp.send(null);
+	}
+}

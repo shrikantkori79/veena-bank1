@@ -1,0 +1,28 @@
+<div class="main col-sm-8">
+        <h1>&nbsp; &nbsp; &nbsp; <span>Bank Management</span><small>System</small> 
+		 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; 
+		 <font color="#feb588" size="4" ><b> Username:</b> </font><font color="white" size="4">
+		<?php 
+			include 'session.php';
+		echo $_SESSION['username'];?></font>
+  &nbsp; &nbsp; <font color="#feb588" size="4"> <b>Login Date:</b></font><font color="white" size="4"> <?php
+$logdat=date_create($_SESSION['logdate']);
+  echo $logdat->format("d-m-Y") ;?>
+  <br> 
+   <div align="right"> <img   height="70" width="70" title="Image" src="<?php 
+		$dir1='http://'.$ip.':8887/user_photo/'.$_SESSION["branchcode"].'_'.$_SESSION['username'].'.jpg';
+		$dir2='http://'.$ip.':8887/user_photo/'.$_SESSION["branchcode"].'_'.$_SESSION['username'].'.png';
+		$dir3='http://'.$ip.':8887/user_photo/'.$_SESSION["branchcode"].'_'.$_SESSION['username'].'.bmp';
+		$dir4='http://'.$ip.':8887/user_photo/noimage.png'; //default image
+		if(@file_get_contents($dir1)==true)  
+			echo "http://".$ip.":8887/user_photo/".$_SESSION["branchcode"].'_'.$_SESSION['username'].'.jpg';
+		else if(@file_get_contents($dir2)==true) 
+			echo "http://".$ip.":8887/user_photo/".$_SESSION["branchcode"].'_'.$_SESSION['username'].'.png';
+		else if(@file_get_contents($dir3)==true) 
+			echo "http://".$ip.":8887/user_photo/".$_SESSION["branchcode"].'_'.$_SESSION['username'].'.bmp';
+		else
+			echo "http://".$ip.":8887/user_photo//noimage.png";?>" />
+		&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; 
+		&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; 
+		</div></h1>
+ </div>

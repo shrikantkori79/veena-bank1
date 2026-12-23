@@ -1,0 +1,2 @@
+var place='Banahatti';
+var placekan='ಬನಹಟ್ಟಿ';

@@ -1,0 +1,240 @@
+<?php
+include 'connection.php';
+if(mysqli_connect_errno())
+{
+	echo "Failed to connect to mysqli:".mysqli_connect_error();
+}
+$status=1; //Exist Branch Select	
+$sql="select bracod from branchmaster where branameng='".$_GET['branam']."' and sta='".$status."'";
+$result=mysqli_query($con,$sql);
+$row=mysqli_num_rows($result);	
+if($result)
+{
+if($row==0)
+{
+	echo "incorrect";
+}
+else 
+{
+	$array = mysqli_fetch_array($result);
+	echo  $array[0];  //0.Branch Code
+	echo "||";
+	
+//Fetching customer Id with respective Branch Code
+$sql1="select cusid from customer where bracod='".$array[0]."'";
+$result1=mysqli_query($con,$sql1);
+if($result1)
+{
+	$x=0;
+	while($array1 = mysqli_fetch_array($result1))
+	{
+		$cusid1[$x]=$array1[0];
+		$x++;
+	}
+	$cusid=json_encode($cusid1);
+	echo $cusid;      //1.cusid
+	echo "||";
+}
+
+//Fetching Customer Name with respective Branch Code
+$sql1="select cusnameng from customer where bracod='".$array[0]."' order by cusnameng";
+$result1=mysqli_query($con,$sql1);
+if($result1)
+{
+	$x=0;
+	while($array1 = mysqli_fetch_array($result1))
+	{
+		$cusnam1[$x]=$array1[0];
+		$x++;
+	}
+	$cusnam=json_encode($cusnam1);
+	echo $cusnam;     //2.cusnam
+	echo "||";
+}
+
+//Fetching Customer Name with respective Branch Code
+$sql1="select cusnamkan,cusid from customer where bracod='".$array[0]."' order by cusnamkan";
+$result1=mysqli_query($con,$sql1);
+if($result1)
+{
+	$x=0;
+	while($array1 = mysqli_fetch_array($result1))
+	{
+		$cusnam2[$x]=$array1[0];
+		$cusid2[$x]=$array1[1];
+		$x++;
+	}
+	$cusnamkan=json_encode($cusnam2);
+	echo $cusnamkan;     //3.cusnam
+	echo "||";
+	$cusidkan=json_encode($cusid2);
+	echo $cusidkan;     //4.cusid
+	echo "||";
+}
+
+//Fetching Share Type Name  with respective Branch Code
+$sql2="select shanameng from mastershare where bracod='".$array[0]."' order by shanameng";
+$result2=mysqli_query($con,$sql2);
+if($result2)
+{
+	$y=0;
+	while($array2 = mysqli_fetch_array($result2))
+	{
+		$shatyp1[$y]=$array2[0];
+		$y++;
+	}
+	$shatyp=json_encode($shatyp1);
+	echo $shatyp;     //3.shatyp
+	echo "||";    
+}
+
+//Fetching Deposite Type Name  with respective Branch Code
+$sql3="select deptypeng from mastersb where bracod='".$array[0]."' order by deptypeng";
+$result3=mysqli_query($con,$sql3);
+if($result3)
+{
+	$y=0;
+	while($array3 = mysqli_fetch_array($result3))
+	{
+		$deptyp1[$y]=$array3[0];
+		$y++;
+	}
+	$deptyp=json_encode($deptyp1);
+	echo $deptyp;     //4.SBdeptyp
+	echo "||";    
+}
+
+//Fetching Termm Deposite Type Name  with respective Branch Code
+$sql4="select terdepnameng from mastertermdeposite where bracod='".$array[0]."' order by terdepnameng";
+$result4=mysqli_query($con,$sql4);
+if($result4)
+{
+	$y=0;
+	while($array4 = mysqli_fetch_array($result4))
+	{
+		$deptyp4[$y]=$array4[0];
+		$y++;
+	}
+	$deptyp3=json_encode($deptyp4);
+	echo $deptyp3;     //5.termdeptyp
+	echo "||";    
+}	
+
+//Fetching FD Type Name  with respective Branch Code
+$sql5="select fixdepnameng from masterfd where bracod='".$array[0]."' order by fixdepnameng";
+$result5=mysqli_query($con,$sql5);
+if($result5)
+{
+	$y=0;
+	while($array5 = mysqli_fetch_array($result5))
+	{
+		$deptyp5[$y]=$array5[0];
+		$y++;
+	}
+	$deptyp5=json_encode($deptyp5);
+	echo $deptyp5;     //6.FDdeptyp
+	echo "||";    
+}	
+
+//Fetching Pigmy Type Name  with respective Branch Code
+$sql6="select pigdepeng from masterpigmy where bracod='".$array[0]."' order by pigdepeng";
+$result6=mysqli_query($con,$sql6);
+if($result6)
+{
+	$y=0;
+	while($array6 = mysqli_fetch_array($result6))
+	{
+		$deptyp6[$y]=$array6[0];
+		$y++;
+	}
+	$deptyp6=json_encode($deptyp6);
+	echo $deptyp6;     //7.FDdeptyp
+	echo "||";    
+}
+
+//Fetching RD Type Name  with respective Branch Code
+$sql7="select rddepeng from masterrd where bracod='".$array[0]."' order by rddepeng";
+$result7=mysqli_query($con,$sql7);
+if($result7)
+{
+	$y=0;
+	while($array7 = mysqli_fetch_array($result7))
+	{
+		$deptyp7[$y]=$array7[0];
+		$y++;
+	}
+	$deptyp7=json_encode($deptyp7);
+	echo $deptyp7;     //8.RDdeptyp
+	echo "||";    
+}
+
+//Fetching Installment Loan  Type Name  with respective Branch Code
+$instyp="1";    //1 Means Installment Loan
+$sql8="select loanameng from loanmaster where typofloa='".$instyp."' and bracod='".$array[0]."' order by loanameng";
+$result8=mysqli_query($con,$sql8);
+if($result8)
+{
+	$y=0;
+	while($array8 = mysqli_fetch_array($result8))
+	{
+		$deptyp8[$y]=$array8[0];
+		$y++;
+	}
+	$deptyp8=json_encode($deptyp8);
+	echo $deptyp8;     //9.Installment Loan Type
+	echo "||";    
+}
+
+//Fetching Non-Installment Loan  Type Name  with respective Branch Code
+$instyp="2";    //2 Means Non-Installment Loan
+$sql9="select loanameng from loanmaster where typofloa='".$instyp."' and bracod='".$array[0]."' order by loanameng";
+$result9=mysqli_query($con,$sql9);
+if($result9)
+{
+	$y=0;
+	while($array9 = mysqli_fetch_array($result9))
+	{
+		$deptyp9[$y]=$array9[0];
+		$y++;
+	}
+	$deptyp9=json_encode($deptyp9);
+	echo $deptyp9;     //10.Non-Installment Loan Type
+	echo "||";    
+}	
+
+//Fetching Income and Expense head names with respective Branch Code
+$sql10="select incexpheanameng from incomeexpensehead where bracod='".$array[0]."' order by incexpheanameng";
+$result10=mysqli_query($con,$sql10);
+if($result10)
+{
+	$y=0;
+	while($array10 = mysqli_fetch_array($result10))
+	{
+		$deptyp10[$y]=$array10[0];
+		$y++;
+	}
+	$deptyp10=json_encode($deptyp10);
+	echo $deptyp10;     //11.income and expanse Type
+	echo "||";    
+}	
+
+//Fetching Other head names with respective Branch Code
+$sql11="select heanameng from createotherhead where bracod='".$array[0]."' order by heanameng";
+$result11=mysqli_query($con,$sql11);
+if($result11)
+{
+	$y=0;
+	while($array11 = mysqli_fetch_array($result11))
+	{
+		$deptyp11[$y]=$array11[0];
+		$y++;
+	}
+	$deptyp11=json_encode($deptyp11);
+	echo $deptyp11;     //12.Other Head Type
+	echo "||";    
+}	
+	
+}
+}
+mysqli_close($con);
+?>

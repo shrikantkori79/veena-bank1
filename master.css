@@ -1,0 +1,38 @@
+.vertical-menu 
+{
+    width: 250px;
+	height: 600px;
+}
+
+.vertical-menu a 
+{
+    background-color: #eee;
+    color: black;
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+}
+
+.vertical-menu a:hover 
+{
+    background-color: #ccc;
+}
+
+.vertical-menu a.active 
+{
+    background-color: #303030;
+    color: white;
+	font-size:19px;
+	font-family:bookman old style(greek);
+	/* font-weight:bold; */
+}
+.vertical-menu a.active:hover 
+{
+    background-color: #707070;
+    color: black;
+}
+.vertical-menu a.active:focus
+{
+    background-color:#707070;
+    color:  black;
+}
